@@ -1,0 +1,17 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: attendance-db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: attendance_db
+      MYSQL_USER: attendance_user
+      MYSQL_PASSWORD: attendance_pass
+      TZ: Asia/Tokyo
+    command: --default-time-zone='+09:00'
+    ports:
+      - "3306:3306"
+    volumes:
+      - attendance-db-data:/var/lib/mysql
+volumes:
+  attendance-db-data:
